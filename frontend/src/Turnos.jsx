@@ -76,7 +76,7 @@ function Turnos(){
             setMensaje(`El turno ${datos.turnoNombre} se actualizó correctamente.`)
         } catch (error) {
             console.error(error)
-            setMensaje(error.menssage)
+            setMensaje(error.message)
         } finally {
             setGuardando(null)
         }

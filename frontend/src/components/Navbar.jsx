@@ -17,6 +17,32 @@ function Navbar({
         setMenuAbierto(false)
     }
 
+    const abrirReportes = () => {
+        const token = sessionStorage.getItem("token")
+
+        if (!token) {
+            alert("No se encontró una sesión activa.")
+            return
+        }
+
+        const formulario = document.createElement("form")
+        formulario.method = "POST"
+        formulario.action = "http://localhost/sistema-paqueteria-php/autenticar.php"
+        formulario.target = "_blank"
+
+        const campoToken = document.createElement("input")
+        campoToken.type = "hidden"
+        campoToken.name = "token"
+        campoToken.value = token
+
+        formulario.appendChild(campoToken)
+        document.body.appendChild(formulario)
+        formulario.submit()
+        formulario.remove()
+
+        cerrarMenu()
+    }
+
     return (
         <>
         <button
@@ -73,6 +99,14 @@ function Navbar({
                 >
                     🕑 Configuración de turnos
                 </button>
+
+                <button
+                    type="button"
+                    className="enlace-reportes"
+                    onClick={abrirReportes}
+                    >
+                        📊 Reportes de paquetería
+                    </button>
                 </>
             )}
 

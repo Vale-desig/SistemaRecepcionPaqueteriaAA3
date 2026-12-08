@@ -31,7 +31,17 @@ function Login({ onLogin, onRecuperar }) {
                 })
             })
 
-            const datos = await respuesta.json()
+            const textoRespuesta = await respuesta.text()
+
+            let datos = {}
+
+            if (textoRespuesta) {
+                try {
+                    datos = JSON.parse(textoRespuesta)
+                } catch {
+                    throw new Error("El servidor devolvió una respuesta no válida.")
+                }
+            }
 
             if (!respuesta.ok) {
                 throw new Error(

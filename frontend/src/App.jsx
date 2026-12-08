@@ -208,13 +208,24 @@ function App() {
     setVista("turnos")
   }
 
-  const cerrarSesion = () => {
+  const cerrarSesion = async () => {
+
+    try {
+      await fetch("http://localhost/sistema-paqueteria-php/cerrar_sesion.php", {
+        method: "POST",
+        credentials: "include"
+      })
+    } catch (error) {
+      console.error("Error al cerrar la sesipon PHP:", error)
+    }
+
     sessionStorage.removeItem("token")
     sessionStorage.removeItem("sesion")
+
     setSesion(null)
     setVista("inicio")
     limpiarFormulario()
-    setUsuarios([])
+    setUsuario([])
     setMensaje("")
   }
 

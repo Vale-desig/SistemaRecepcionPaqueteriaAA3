@@ -80,4 +80,36 @@ public class AuthController {
                     "token", token
                 ));
     }
+        
+  @PostMapping("/validar-admin")
+  public ResponseEntity<?> validarAdministrador(
+      @RequestHeader(value = "Authorization", required = false) String autorizacion) {
+      
+      if (autorizacion == null || !autorizacion.startsWith("Bearer ")) {
+          return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                  .body(Map.of("mensaje", "Token no proporcionado."));
+      }
+      
+      try {
+          String token = autorizacion.substring(7);
+          
+          var claims = jwtService.validarToken(token);
+          
+          Integer idRol = claims.get("idRol", Integer.class);
+          
+          if (idRol == null || idRol != 1) {
+              return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                      .body(Map.of("mensaje", "No tienes permisos de administrador."));
+          }
+          
+          return ResponseEntity.ok(Map.of(
+                  "autorizado", true,
+                  "mensaje", "Acceso autorizado."
+          ));
+          
+      } catch (Exception e) {
+          return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                  .body(Map.of("mensaje", "El token no es válido o ha vencido."));
+      }
+  }
 }

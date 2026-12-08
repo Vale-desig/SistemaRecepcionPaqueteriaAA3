@@ -392,6 +392,7 @@ function Paquetes({ sesion }) {
           </label>
           <input
             id="busquedaResidente"
+            className="buscador-residente"
             type="text"
             value={busquedaResidente}
             onChange={(evento) => setBusquedaResidente(evento.target.value)}
@@ -469,9 +470,10 @@ function Paquetes({ sesion }) {
       ) : (
         <h3>Paquetes registrados</h3>
       )}
-
+      
       <input
       type="text"
+      className="campo-busqueda-paquetes"
       value={busquedaPaquete}
       onChange={(evento) => setBusquedaPaquete(evento.target.value)}
       placeholder="Buscar por número, descripción, remitente, residente o estado..."

@@ -33,6 +33,7 @@ public class SecurityConfig {
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/login").permitAll()
+                    .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
                 // Consulta de usuarios para administrador y portero
                 .requestMatchers(HttpMethod.GET, "/api/usuarios/**")
